@@ -2,9 +2,11 @@
   "name": "rampur-library-functions",
   "private": true,
   "main": "lib/index.js",
-  "engines": { "node": "22" },
+  "engines": {
+    "node": "22"
+  },
   "scripts": {
-    "build": "tsc",
+    "build": "node init && tsc",
     "watch": "tsc --watch",
     "test": "npm run build && node --test lib/**/*.test.js",
     "deploy": "firebase deploy --only functions"

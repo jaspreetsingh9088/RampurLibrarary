@@ -1,12 +1,9 @@
 # General
 .DS_Store
 *.log
-.env
-.env.*
 !.env.example
 *.local
 .idea/
-.vscode/
 service-account*.json
 
 # Flutter / Dart
@@ -34,3 +31,4 @@ functions/lib/
 site/.next/
 site/out/
 .vercel/
+config.bat
