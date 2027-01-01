@@ -794,4 +794,63 @@ class LibraryRepository {
 
   Future<void> log(String action, Json details, String staffUid) =>
       _db.collection('auditLogs').add({'action': action, ...details, 'by': staffUid, 'at': FieldValue.serverTimestamp()});
+
+  // =========================================================================
+  // Website content: facilities, membership plans, gallery, contact messages
+  // =========================================================================
+
+  CollectionReference<Json> get _facilities => _db.collection('facilities');
+  CollectionReference<Json> get _plans => _db.collection('membershipPlans');
+  CollectionReference<Json> get _gallery => _db.collection('gallery');
+  CollectionReference<Json> get _messages => _db.collection('contactMessages');
+
+  Stream<List<Facility>> watchFacilities() =>
+      _facilities.orderBy('order').snapshots().map((s) => s.docs.map(Facility.fromDoc).toList());
+  Future<List<Facility>> getFacilities() async => (await _facilities.orderBy('order').get()).docs.map(Facility.fromDoc).toList();
+  Future<void> saveFacility(Facility f) {
+    final ref = f.id.isEmpty ? _facilities.doc() : _facilities.doc(f.id);
+    return ref.set(f.toJson(), SetOptions(merge: true));
+  }
+
+  Future<void> deleteFacility(String id) => _facilities.doc(id).delete();
+
+  Stream<List<MembershipPlan>> watchPlans() =>
+      _plans.orderBy('order').snapshots().map((s) => s.docs.map(MembershipPlan.fromDoc).toList());
+  Future<List<MembershipPlan>> getPlans() async => (await _plans.orderBy('order').get()).docs.map(MembershipPlan.fromDoc).toList();
+  Future<void> savePlan(MembershipPlan p) {
+    final ref = p.id.isEmpty ? _plans.doc() : _plans.doc(p.id);
+    return ref.set(p.toJson(), SetOptions(merge: true));
+  }
+
+  Future<void> deletePlan(String id) => _plans.doc(id).delete();
+
+  Stream<List<GalleryImage>> watchGallery() =>
+      _gallery.orderBy('order').snapshots().map((s) => s.docs.map(GalleryImage.fromDoc).toList());
+  Future<List<GalleryImage>> getGallery() async => (await _gallery.orderBy('order').get()).docs.map(GalleryImage.fromDoc).toList();
+  Future<void> saveGalleryImage(GalleryImage g, {Uint8List? bytes}) async {
+    final ref = g.id.isEmpty ? _gallery.doc() : _gallery.doc(g.id);
+    var url = g.imageUrl;
+    if (bytes != null) url = await uploadImage('gallery/${ref.id}.jpg', bytes);
+    await ref.set({...g.toJson(), 'imageUrl': url, 'createdAt': FieldValue.serverTimestamp()}, SetOptions(merge: true));
+  }
+
+  Future<void> deleteGalleryImage(String id) => _gallery.doc(id).delete();
+
+  /// Public contact form submission (from the website).
+  Future<void> submitContactMessage({required String name, required String email, String phone = '', String subject = '', required String message}) =>
+      _messages.add({
+        'name': name.trim(),
+        'email': email.trim(),
+        'phone': phone.trim(),
+        'subject': subject.trim(),
+        'message': message.trim(),
+        'handled': false,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+
+  Stream<List<ContactMessage>> watchContactMessages({int limit = 200}) =>
+      _messages.orderBy('createdAt', descending: true).limit(limit).snapshots().map((s) => s.docs.map(ContactMessage.fromDoc).toList());
+
+  Future<void> setContactHandled(String id, bool handled) => _messages.doc(id).update({'handled': handled});
+  Future<void> deleteContactMessage(String id) => _messages.doc(id).delete();
 }

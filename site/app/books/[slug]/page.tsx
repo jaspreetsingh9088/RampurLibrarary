@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { BookGrid, Cover } from '@/components/BookCard';
+import { Book3D, BookGrid } from '@/components/BookCard';
 import { JsonLd } from '@/components/JsonLd';
 import { SITE_URL, bookUrl, getBookBySlug, getCategories, getCategoryBooks, getSettings } from '@/lib/data';
 
@@ -95,7 +95,7 @@ export default async function BookPage({ params }: Props) {
       </nav>
 
       <article className="mt-6 grid gap-10 md:grid-cols-[260px_1fr]">
-        <div className="mx-auto w-52 md:w-full"><Cover book={book} /></div>
+        <div className="flex justify-center md:justify-start"><Book3D book={book} w={208} /></div>
         <div>
           <h1 className="text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl">{book.title}</h1>
           {book.subtitle && <p className="mt-1 text-lg text-slate-600">{book.subtitle}</p>}

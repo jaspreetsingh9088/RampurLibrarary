@@ -33,11 +33,17 @@ class DemoLibraryRepository extends LibraryRepository {
   Future<void> _lag() => Future<void>.delayed(const Duration(milliseconds: 350));
 
   LibrarySettings _settings = const LibrarySettings(
-    name: 'Rampur Library',
-    address: 'Civil Lines, Rampur, Uttar Pradesh 244901',
+    address: 'Rampur Kalan, Uttar Pradesh, India',
     phone: '+91 98765 43210',
-    email: 'hello@rampurlibrary.in',
+    email: 'hello@rampurkalanlibrary.in',
+    facebookUrl: 'https://facebook.com',
+    instagramUrl: 'https://instagram.com',
+    whatsappUrl: 'https://wa.me/919876543210',
   );
+  final List<Facility> _facilities = [];
+  final List<MembershipPlan> _plans = [];
+  final List<GalleryImage> _gallery = [];
+  final List<ContactMessage> _messages = [];
   final List<BookCategory> _categories = [];
   final Map<String, Book> _books = {};
   final Map<String, List<Review>> _reviews = {};
@@ -156,6 +162,53 @@ class DemoLibraryRepository extends LibraryRepository {
     _broadcasts.add(AppNotification(
         id: 'bc-1', title: 'New arrivals this week', body: '25 new books in Fiction and Competitive Exams — open Explore to see them.',
         type: 'broadcast', read: true, isBroadcast: true, createdAt: now.subtract(const Duration(days: 2))));
+
+    const facilities = [
+      ('Wide Book Collection', 'menu_book', 'Academic, competitive, literature and general knowledge — thousands of titles for every reader.'),
+      ('Free High-Speed Wi-Fi', 'wifi', 'Research, learn and prepare online with free, reliable internet throughout the library.'),
+      ('Peaceful Study Space', 'chair_alt', 'Quiet, comfortable seating and dedicated desks made for focused, distraction-free study.'),
+      ('Newspapers & Magazines', 'newspaper', 'Stay updated daily with a wide range of national and regional newspapers and magazines.'),
+      ('Events & Workshops', 'event', 'Regular workshops, book clubs and guidance sessions for students and youth.'),
+      ('Competitive Exam Zone', 'school', 'A dedicated section with the latest material for UPSC, SSC, banking and state exams.'),
+    ];
+    for (var i = 0; i < facilities.length; i++) {
+      _facilities.add(Facility(id: 'fac-${i + 1}', title: facilities[i].$1, icon: facilities[i].$2, description: facilities[i].$3, order: i));
+    }
+
+    _plans.addAll([
+      MembershipPlan(id: 'plan-1', name: 'Student', price: 0, period: 'year', order: 0, features: [
+        'Free for students of Rampur Kalan',
+        'Borrow up to 2 books at a time',
+        'Access to study space & Wi-Fi',
+        'Reading room & newspapers',
+      ]),
+      MembershipPlan(id: 'plan-2', name: 'Standard', price: 300, period: 'year', order: 1, highlighted: true, features: [
+        'Borrow up to 3 books at a time',
+        '14-day loan period, 2 renewals',
+        'Reserve books from the app',
+        'Access to all events & workshops',
+        'Study space & free Wi-Fi',
+      ]),
+      MembershipPlan(id: 'plan-3', name: 'Premium', price: 600, period: 'year', order: 2, features: [
+        'Borrow up to 5 books at a time',
+        '21-day loan period, 3 renewals',
+        'Priority reservations',
+        'Access to e-books & premium resources',
+        'Invitations to special sessions',
+      ]),
+    ]);
+
+    const shots = [
+      ('Reading hall', 'Study'),
+      ('Competitive exam section', 'Books'),
+      ('Children\'s corner', 'Kids'),
+      ('Story time workshop', 'Events'),
+      ('Quiet study desks', 'Study'),
+      ('Community book club', 'Events'),
+    ];
+    for (var i = 0; i < shots.length; i++) {
+      _gallery.add(GalleryImage(id: 'g-${i + 1}', imageUrl: '', caption: shots[i].$1, category: shots[i].$2, order: i));
+    }
   }
 
   /// Gives the demo member some loans, history and messages once they log in.
@@ -993,6 +1046,89 @@ class DemoLibraryRepository extends LibraryRepository {
     final key = uid ?? email ?? phone ?? '';
     _staff.removeWhere((s) => s.uid == key || (email != null && s.email == email));
     if (role != 'none') _staff.add(StaffMember(uid: uid ?? 'demo-${_seq++}', email: email ?? '', phone: phone ?? '', role: role));
+    _changed();
+  }
+
+  // ----- Website content -----
+
+  @override
+  Stream<List<Facility>> watchFacilities() => _watch(() => _facilities.toList()..sort((a, b) => a.order.compareTo(b.order)));
+  @override
+  Future<List<Facility>> getFacilities() async => _facilities.toList()..sort((a, b) => a.order.compareTo(b.order));
+  @override
+  Future<void> saveFacility(Facility f) async {
+    final id = f.id.isEmpty ? _id('fac') : f.id;
+    _facilities.removeWhere((x) => x.id == id);
+    _facilities.add(Facility(id: id, title: f.title, description: f.description, icon: f.icon, order: f.order));
+    _changed();
+  }
+
+  @override
+  Future<void> deleteFacility(String id) async {
+    _facilities.removeWhere((x) => x.id == id);
+    _changed();
+  }
+
+  @override
+  Stream<List<MembershipPlan>> watchPlans() => _watch(() => _plans.toList()..sort((a, b) => a.order.compareTo(b.order)));
+  @override
+  Future<List<MembershipPlan>> getPlans() async => _plans.toList()..sort((a, b) => a.order.compareTo(b.order));
+  @override
+  Future<void> savePlan(MembershipPlan p) async {
+    final id = p.id.isEmpty ? _id('plan') : p.id;
+    _plans.removeWhere((x) => x.id == id);
+    _plans.add(MembershipPlan(id: id, name: p.name, price: p.price, period: p.period, features: p.features, highlighted: p.highlighted, order: p.order));
+    _changed();
+  }
+
+  @override
+  Future<void> deletePlan(String id) async {
+    _plans.removeWhere((x) => x.id == id);
+    _changed();
+  }
+
+  @override
+  Stream<List<GalleryImage>> watchGallery() => _watch(() => _gallery.toList()..sort((a, b) => a.order.compareTo(b.order)));
+  @override
+  Future<List<GalleryImage>> getGallery() async => _gallery.toList()..sort((a, b) => a.order.compareTo(b.order));
+  @override
+  Future<void> saveGalleryImage(GalleryImage g, {Uint8List? bytes}) async {
+    if (bytes != null) throw LibraryException('Image upload needs Firebase. In demo mode paste an image URL.');
+    final id = g.id.isEmpty ? _id('g') : g.id;
+    _gallery.removeWhere((x) => x.id == id);
+    _gallery.add(GalleryImage(id: id, imageUrl: g.imageUrl, caption: g.caption, category: g.category, order: g.order, createdAt: DateTime.now()));
+    _changed();
+  }
+
+  @override
+  Future<void> deleteGalleryImage(String id) async {
+    _gallery.removeWhere((x) => x.id == id);
+    _changed();
+  }
+
+  @override
+  Future<void> submitContactMessage({required String name, required String email, String phone = '', String subject = '', required String message}) async {
+    await _lag();
+    _messages.insert(0, ContactMessage(id: _id('msg'), name: name.trim(), email: email.trim(), phone: phone.trim(), subject: subject.trim(),
+        message: message.trim(), createdAt: DateTime.now()));
+    _changed();
+  }
+
+  @override
+  Stream<List<ContactMessage>> watchContactMessages({int limit = 200}) => _watch(() => _messages.take(limit).toList());
+
+  @override
+  Future<void> setContactHandled(String id, bool handled) async {
+    final i = _messages.indexWhere((m) => m.id == id);
+    if (i < 0) return;
+    final m = _messages[i];
+    _messages[i] = ContactMessage(id: m.id, name: m.name, email: m.email, phone: m.phone, subject: m.subject, message: m.message, handled: handled, createdAt: m.createdAt);
+    _changed();
+  }
+
+  @override
+  Future<void> deleteContactMessage(String id) async {
+    _messages.removeWhere((m) => m.id == id);
     _changed();
   }
 }

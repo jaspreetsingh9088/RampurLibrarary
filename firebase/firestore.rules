@@ -44,6 +44,32 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // ---------- Website content (public read, staff write) ----------
+    match /facilities/{id} {
+      allow read: if true;
+      allow write: if isStaff();
+    }
+
+    match /membershipPlans/{id} {
+      allow read: if true;
+      allow write: if isStaff();
+    }
+
+    match /gallery/{id} {
+      allow read: if true;
+      allow write: if isStaff();
+    }
+
+    // Public contact form: anyone may submit; only staff can read/manage.
+    match /contactMessages/{id} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'message'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && request.resource.data.message is string && request.resource.data.message.size() <= 3000
+        && request.resource.data.handled == false;
+      allow read, update, delete: if isStaff();
+    }
+
     match /broadcasts/{id} {
       allow read: if signedIn();
       allow write: if isStaff();
