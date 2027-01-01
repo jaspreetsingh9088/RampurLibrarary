@@ -1,4 +1,4 @@
-/// Shared code for the Rampur Library member app and admin panel.
+/// Shared code for the Rampur Kalan Library member app and admin panel.
 library;
 
 export 'src/config.dart';

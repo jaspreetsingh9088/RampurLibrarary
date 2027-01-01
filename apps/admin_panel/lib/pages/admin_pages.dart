@@ -241,9 +241,23 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     if (!_form.currentState!.validate()) return;
     setState(() => _saving = true);
     String t(String k) => _ctl(k).text.trim();
+    int ti(String k) => int.tryParse(t(k)) ?? 0;
     final s = LibrarySettings(
       name: t('name'),
       tagline: t('tagline'),
+      heroTitle: t('heroTitle'),
+      heroSubtitle: t('heroSubtitle'),
+      about: t('about'),
+      mission: t('mission'),
+      statBooks: ti('statBooks'),
+      statMembers: ti('statMembers'),
+      statEvents: ti('statEvents'),
+      statStaff: ti('statStaff'),
+      facebookUrl: t('facebookUrl'),
+      instagramUrl: t('instagramUrl'),
+      youtubeUrl: t('youtubeUrl'),
+      whatsappUrl: t('whatsappUrl'),
+      mapEmbedQuery: t('mapEmbedQuery'),
       address: t('address'),
       phone: t('phone'),
       email: t('email'),
@@ -293,11 +307,51 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 title: 'Library details',
                 child: Wrap(spacing: 16, runSpacing: 16, children: [
                   _text('name', 'Library name'),
-                  _text('tagline', 'Tagline'),
                   _text('phone', 'Phone'),
                   _text('email', 'Email'),
                   _text('openingHours', 'Opening hours', width: 656),
                   _text('address', 'Address', width: 656, lines: 2),
+                  _text('mapEmbedQuery', 'Map location query (defaults to address)', width: 656),
+                ]),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Panel(
+                title: 'Website content (home & about)',
+                child: Wrap(spacing: 16, runSpacing: 16, children: [
+                  _text('heroTitle', 'Hero heading', width: 320),
+                  _text('tagline', 'Tagline (shown above the name)', width: 320),
+                  _text('heroSubtitle', 'Hero subtitle', width: 656, lines: 2),
+                  _text('about', 'About the library', width: 656, lines: 4),
+                  _text('mission', 'Mission statement', width: 656, lines: 3),
+                ]),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Panel(
+                title: 'Homepage statistics',
+                child: Wrap(spacing: 16, runSpacing: 16, children: [
+                  _text('statBooks', 'Books', width: 200, number: true),
+                  _text('statMembers', 'Active members', width: 200, number: true),
+                  _text('statEvents', 'Events per year', width: 200, number: true),
+                  _text('statStaff', 'Staff & volunteers', width: 200, number: true),
+                ]),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Panel(
+                title: 'Social links',
+                child: Wrap(spacing: 16, runSpacing: 16, children: [
+                  _text('facebookUrl', 'Facebook URL', width: 320),
+                  _text('instagramUrl', 'Instagram URL', width: 320),
+                  _text('youtubeUrl', 'YouTube URL', width: 320),
+                  _text('whatsappUrl', 'WhatsApp URL', width: 320),
                 ]),
               ),
             ),

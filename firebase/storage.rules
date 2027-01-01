@@ -18,6 +18,10 @@ service firebase.storage {
       allow read: if true;
       allow write: if isStaff() && isImage();
     }
+    match /gallery/{file=**} {
+      allow read: if true;
+      allow write: if isStaff() && isImage();
+    }
 
     // Profile photos — owner writes, anyone signed in can read
     match /avatars/{uid}/{file=**} {

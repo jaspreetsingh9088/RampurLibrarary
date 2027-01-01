@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const primary = Color(0xFF1E4D6B); // deep library blue
+  static const primary = Color(0xFF1B5E20); // forest green
   static const accent = Color(0xFFE0A526); // brass / gold
   static const success = Color(0xFF2E7D32);
   static const warning = Color(0xFFEF6C00);

@@ -9,7 +9,7 @@ import 'package:web/web.dart' as web;
 
 final messengerKey = GlobalKey<ScaffoldMessengerState>();
 
-const brandPrimary = Color(0xFF1E4D6B);
+const brandPrimary = Color(0xFF1B5E20);
 const brandAccent = Color(0xFFE0A526);
 const okColor = Color(0xFF2E7D32);
 const warnColor = Color(0xFFEF6C00);

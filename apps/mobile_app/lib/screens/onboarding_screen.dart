@@ -16,7 +16,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   int _page = 0;
 
   static const _pages = [
-    (Icons.menu_book_rounded, 'Thousands of books', 'Browse the full Rampur Library catalogue, check availability and find exactly where a book sits on the shelf.'),
+    (Icons.menu_book_rounded, 'Thousands of books', 'Browse the full Rampur Kalan Library catalogue, check availability and find exactly where a book sits on the shelf.'),
     (Icons.bookmark_add_rounded, 'Reserve & renew', 'Reserve books that are out, get notified the moment they are ready, and renew your loans from your phone.'),
     (Icons.notifications_active_rounded, 'Never pay a late fine', 'Due-date reminders, a digital membership card, events and news — all in one place.'),
   ];

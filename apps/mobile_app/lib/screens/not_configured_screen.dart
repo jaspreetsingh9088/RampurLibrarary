@@ -22,7 +22,7 @@ class NotConfiguredApp extends StatelessWidget {
               const Text('Almost there!', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
               const SizedBox(height: 12),
               const Text(
-                'This build of Rampur Library was made without Firebase settings, so it cannot connect yet.\n\n'
+                'This build of Rampur Kalan Library was made without Firebase settings, so it cannot connect yet.\n\n'
                 'Add the FIREBASE_* secrets to the GitHub repository (see docs/SETUP.md) and re-run the '
                 '"Mobile builds" workflow to get a working APK / IPA.',
                 style: TextStyle(fontSize: 16, height: 1.5),

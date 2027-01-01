@@ -365,7 +365,7 @@ class EventsPage extends ConsumerWidget {
   Future<void> _edit(BuildContext context, WidgetRef ref, [LibraryEvent? e]) async {
     final title = TextEditingController(text: e?.title ?? '');
     final desc = TextEditingController(text: e?.description ?? '');
-    final location = TextEditingController(text: e?.location ?? 'Rampur Library');
+    final location = TextEditingController(text: e?.location ?? 'Rampur Kalan Library');
     var start = e?.startAt ?? DateTime.now().add(const Duration(days: 7));
     DateTime? end = e?.endAt;
     var published = e?.published ?? true;

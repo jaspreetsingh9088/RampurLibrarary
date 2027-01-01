@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'pages/books_page.dart';
 import 'pages/circulation_page.dart';
 import 'pages/dashboard_page.dart';
+import 'pages/content_pages.dart';
 import 'pages/engagement_pages.dart';
 import 'pages/login_page.dart';
 import 'pages/members_page.dart';
@@ -38,6 +39,10 @@ const navItems = [
   NavItem('/notifications', 'Notifications', Icons.campaign_outlined),
   NavItem('/events', 'Events', Icons.event_outlined),
   NavItem('/requests', 'Suggestions', Icons.lightbulb_outline),
+  NavItem('/facilities', 'Facilities', Icons.account_balance_outlined),
+  NavItem('/plans', 'Membership Plans', Icons.workspace_premium_outlined),
+  NavItem('/gallery', 'Gallery', Icons.photo_library_outlined),
+  NavItem('/messages', 'Messages', Icons.mark_email_unread_outlined),
   NavItem('/reports', 'Reports', Icons.insights_outlined),
   NavItem('/staff', 'Staff', Icons.admin_panel_settings_outlined, adminOnly: true),
   NavItem('/settings', 'Settings', Icons.settings_outlined, adminOnly: true),
@@ -78,6 +83,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/notifications', builder: (_, _) => const NotificationsPage()),
           GoRoute(path: '/events', builder: (_, _) => const EventsPage()),
           GoRoute(path: '/requests', builder: (_, _) => const RequestsPage()),
+          GoRoute(path: '/facilities', builder: (_, _) => const FacilitiesAdminPage()),
+          GoRoute(path: '/plans', builder: (_, _) => const PlansAdminPage()),
+          GoRoute(path: '/gallery', builder: (_, _) => const GalleryAdminPage()),
+          GoRoute(path: '/messages', builder: (_, _) => const MessagesAdminPage()),
           GoRoute(path: '/reports', builder: (_, _) => const ReportsPage()),
           GoRoute(path: '/staff', builder: (_, _) => const StaffPage()),
           GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
@@ -110,7 +119,7 @@ class AdminApp extends ConsumerWidget {
     }
 
     return MaterialApp.router(
-      title: 'Rampur Library Admin',
+      title: 'Rampur Kalan Library Admin',
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: messengerKey,
       theme: theme(Brightness.light),
@@ -151,7 +160,7 @@ class AdminLayout extends ConsumerWidget {
           ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.asset('assets/logo.png', width: 40, height: 40)),
           if (wide) ...[
             const SizedBox(width: 10),
-            const Text('Rampur Library', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+            const Text('Rampur Kalan Library', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
           ],
         ]),
       ),
@@ -160,7 +169,7 @@ class AdminLayout extends ConsumerWidget {
 
     final topBar = AppBar(
       automaticallyImplyLeading: !wide,
-      title: wide ? null : const Text('Rampur Library Admin'),
+      title: wide ? null : const Text('Rampur Kalan Library Admin'),
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       actions: [
         IconButton(tooltip: 'Quick issue', icon: const Icon(Icons.qr_code_scanner), onPressed: () => context.go('/circulation')),

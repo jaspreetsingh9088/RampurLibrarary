@@ -83,7 +83,7 @@ class PushService {
       behavior: SnackBarBehavior.floating,
       duration: const Duration(seconds: 5),
       content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(n.title ?? 'Rampur Library', style: const TextStyle(fontWeight: FontWeight.w700)),
+        Text(n.title ?? 'Rampur Kalan Library', style: const TextStyle(fontWeight: FontWeight.w700)),
         if (n.body != null) Text(n.body!),
       ]),
       action: SnackBarAction(label: 'View', onPressed: () => _open(m)),

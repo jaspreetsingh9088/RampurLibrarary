@@ -56,7 +56,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
                 ClipRRect(borderRadius: BorderRadius.circular(18), child: Image.asset('assets/logo.png', width: 80, height: 80)),
                 const SizedBox(height: 28),
-                const Text('Rampur Library', style: TextStyle(color: Colors.white, fontSize: 40, fontWeight: FontWeight.w800)),
+                const Text('Rampur Kalan Library', style: TextStyle(color: Colors.white, fontSize: 40, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 12),
                 const Text('Catalogue, circulation, members and notifications — all in one place.',
                     style: TextStyle(color: Colors.white70, fontSize: 18, height: 1.5)),

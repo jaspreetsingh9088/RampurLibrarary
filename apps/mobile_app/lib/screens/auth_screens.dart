@@ -52,7 +52,7 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
             const SizedBox(height: 32),
             Center(child: Image.asset('assets/images/logo.png', width: 84, height: 84)),
             const SizedBox(height: 28),
-            Text('Welcome to\nRampur Library', style: t.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800, height: 1.15)),
+            Text('Welcome to\nRampur Kalan Library', style: t.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800, height: 1.15)),
             const SizedBox(height: 10),
             Text('Sign in with your mobile number. We\'ll send you a 6-digit code.',
                 style: t.textTheme.bodyLarge?.copyWith(color: t.colorScheme.onSurfaceVariant)),

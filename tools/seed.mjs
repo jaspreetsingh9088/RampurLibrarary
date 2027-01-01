@@ -23,9 +23,9 @@ function keywords(title, authors, isbn) {
 }
 
 await db.doc('settings/library').set({
-  name: 'Rampur Library',
+  name: 'Rampur Kalan Library',
   tagline: 'Read. Learn. Grow.',
-  address: 'Rampur, Uttar Pradesh, India',
+  address: 'Rampur Kalan, Uttar Pradesh, India',
   phone: '',
   email: '',
   openingHours: 'Mon–Sat · 9:00 AM – 7:00 PM',
@@ -34,8 +34,8 @@ await db.doc('settings/library').set({
 }, { merge: true });
 
 const categories = [
-  ['Fiction', '📖'], ['Biography', '🧑‍🏫'], ['History', '🏛️'], ['Science', '🔬'], ['Self-help', '🌱'],
-  ['Children', '🧸'], ['Hindi Literature', '🪔'], ['Urdu Literature', '🌙'], ['Competitive Exams', '🎯'], ['Religion & Philosophy', '🕉️'],
+  ['Competitive Exams', '🎯'], ['Academics (School & College)', '🎓'], ['General Knowledge', '🌍'], ['Literature & Novels', '📖'],
+  ['Self Development', '🌱'], ['Technology & Innovation', '💡'], ['Hindi Literature', '🪔'], ["Children's Books", '🧸'],
 ];
 for (const [i, [name, icon]] of categories.entries()) {
   await db.doc(`categories/${slugify(name)}`).set({ name, slug: slugify(name), icon, order: i }, { merge: true });
@@ -66,5 +66,26 @@ for (const [title, authors, isbn, publisher, year, cats, language, copies] of bo
     createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp(),
   }, { merge: true });
 }
-console.log(`✔ Seeded settings, ${categories.length} categories and ${books.length} books.`);
+const facilities = [
+  ['Wide Book Collection', 'book', 'Academic, competitive, literature and general knowledge — thousands of titles for every reader.'],
+  ['Free High-Speed Wi-Fi', 'wifi', 'Research, learn and prepare online with free, reliable internet throughout the library.'],
+  ['Peaceful Study Space', 'chair', 'Quiet, comfortable seating and dedicated desks made for focused, distraction-free study.'],
+  ['Newspapers & Magazines', 'news', 'Stay updated daily with a wide range of national and regional newspapers and magazines.'],
+  ['Events & Workshops', 'event', 'Regular workshops, book clubs and guidance sessions for students and youth.'],
+  ['Competitive Exam Zone', 'target', 'A dedicated section with the latest material for UPSC, SSC, banking and state exams.'],
+];
+for (const [i, [title, icon, description]] of facilities.entries()) {
+  await db.doc(`facilities/fac-${i + 1}`).set({ title, icon, description, order: i }, { merge: true });
+}
+
+const plans = [
+  ['Student', 0, 'year', false, ['Free for students of Rampur Kalan', 'Borrow up to 2 books at a time', 'Access to study space & Wi-Fi', 'Reading room & newspapers']],
+  ['Standard', 300, 'year', true, ['Borrow up to 3 books at a time', '14-day loan period, 2 renewals', 'Reserve books from the app', 'Access to all events & workshops', 'Study space & free Wi-Fi']],
+  ['Premium', 600, 'year', false, ['Borrow up to 5 books at a time', '21-day loan period, 3 renewals', 'Priority reservations', 'Access to e-books & premium resources', 'Invitations to special sessions']],
+];
+for (const [i, [name, price, period, highlighted, features]] of plans.entries()) {
+  await db.doc(`membershipPlans/plan-${i + 1}`).set({ name, price, period, highlighted, features, order: i }, { merge: true });
+}
+
+console.log(`✔ Seeded settings, ${categories.length} categories, ${books.length} books, ${facilities.length} facilities and ${plans.length} plans.`);
 process.exit(0);

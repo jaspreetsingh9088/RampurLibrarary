@@ -337,7 +337,7 @@ class _BookDetail extends ConsumerWidget {
               tooltip: 'Share',
               icon: const Icon(Icons.share_outlined),
               onPressed: () => SharePlus.instance.share(ShareParams(
-                text: '${book.title} by ${book.authorLine} — available at Rampur Library\n${AppConfig.siteUrl}/books/${book.slug.isEmpty ? book.id : book.slug}',
+                text: '${book.title} by ${book.authorLine} — available at Rampur Kalan Library\n${AppConfig.siteUrl}/books/${book.slug.isEmpty ? book.id : book.slug}',
                 subject: book.title,
               )),
             ),

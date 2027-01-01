@@ -147,7 +147,7 @@ class RampurLibraryApp extends ConsumerWidget {
     ref.watch(sessionEffectsProvider);
     final router = ref.watch(routerProvider);
     final mode = ref.watch(themeModeProvider);
-    final name = ref.watch(settingsProvider).value?.name ?? 'Rampur Library';
+    final name = ref.watch(settingsProvider).value?.name ?? 'Rampur Kalan Library';
     return MaterialApp.router(
       title: name,
       debugShowCheckedModeBanner: false,
@@ -175,7 +175,7 @@ class SplashScreen extends StatelessWidget {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Image.asset('assets/images/logo.png', width: 96, height: 96),
           const SizedBox(height: 20),
-          Text('Rampur Library', style: TextStyle(color: scheme.onPrimary, fontSize: 26, fontWeight: FontWeight.w800)),
+          Text('Rampur Kalan Library', style: TextStyle(color: scheme.onPrimary, fontSize: 26, fontWeight: FontWeight.w800)),
           const SizedBox(height: 24),
           SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: scheme.onPrimary)),
         ]),

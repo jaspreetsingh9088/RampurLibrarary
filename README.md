@@ -1,4 +1,4 @@
-# Rampur Library — Library Management System
+# Rampur Kalan Library — Library Management System
 
 A complete library management system:
 
