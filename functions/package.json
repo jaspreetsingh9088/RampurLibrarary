@@ -6,7 +6,7 @@
     "node": "22"
   },
   "scripts": {
-    "build": "node init && tsc",
+    "build": "tsc",
     "watch": "tsc --watch",
     "test": "npm run build && node --test lib/**/*.test.js",
     "deploy": "firebase deploy --only functions"
